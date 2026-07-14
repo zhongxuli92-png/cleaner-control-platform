@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>槽式光热集热器智能清洁装置控制平台</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Microsoft YaHei", Arial, sans-serif;
+    }
+
+    body {
+      background: #f4f8fb;
+      color: #16365c;
+    }
+
+    .header {
+      height: 92px;
+      background: #173b63;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .header h1 {
+      font-size: 30px;
+      letter-spacing: 1px;
+    }
+
+    .header p {
+      margin-top: 6px;
+      font-size: 14px;
+      color: #cfe6ff;
+    }
+
+    .container {
+      width: 96%;
+      margin: 18px auto;
+    }
+
+    .top-cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid #d6e2ef;
+      padding: 16px 20px;
+      min-height: 92px;
+    }
+
+    .card.blue {
+      background: #eaf3ff;
+    }
+
+    .card.green {
+      background: #eaf8ef;
+    }
+
+    .card.yellow {
+      background: #fff7e6;
+    }
+
+    .card.purple {
+      background: #f0f4ff;
+    }
+
+    .card-title {
+      font-size: 15px;
+      color: #52657d;
+      margin-bottom: 8px;
+    }
+
+    .card-value {
+      font-size: 28px;
+      font-weight: bold;
+      color: #16365c;
+    }
+
+    .main {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 18px;
+    }
+
+    .panel {
+      background: #f4f8fb;
+      border: 1px solid #c9d8e8;
+      padding: 16px;
+    }
+
+    .panel-title {
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 14px;
+      color: #16365c;
+    }
+
+    .decision-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .decision-card {
+      border: 1px solid #d6e2ef;
+      padding: 18px 20px;
+      min-height: 130px;
+    }
+
+    .decision-card h3 {
+      font-size: 18px;
+      color: #52657d;
+      margin-bottom: 12px;
+    }
+
+    .decision-card div {
+      font-size: 34px;
+      font-weight: bold;
+      color: #16365c;
+    }
+
+    .bg-yellow {
+      background: #fff7e6;
+    }
+
+    .bg-red {
+      background: #ffecec;
+    }
+
+    .bg-green {
+      background: #eaf8ef;
+    }
+
+    .bg-blue {
+      background: #eaf3ff;
+    }
+
+    .chain-box {
+      background: white;
+      border: 1px solid #d6e2ef;
+      padding: 20px;
+      margin-bottom: 16px;
+      text-align: center;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    button {
+      border: none;
+      padding: 16px 10px;
+      font-size: 18px;
+      font-weight: bold;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      opacity: 0.9;
+    }
+
+    .btn-blue {
+      background: #1e88e5;
+    }
+
+    .btn-green {
+      background: #20b26b;
+    }
+
+    .btn-gray {
+      background: #e6eef7;
+      color: #16365c;
+    }
+
+    .btn-red {
+      background: #e53935;
+      width: 100%;
+      margin-top: 4px;
+    }
+
+    .status-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .status-item {
+      background: white;
+      border: 1px solid #d6e2ef;
+      padding: 14px 16px;
+      min-height: 88px;
+    }
+
+    .status-item span {
+      display: block;
+      font-size: 15px;
+      color: #52657d;
+      margin-bottom: 8px;
+    }
+
+    .status-item strong {
+      font-size: 25px;
+      color: #16365c;
+    }
+
+    .progress-wrap {
+      background: white;
+      border: 1px solid #d6e2ef;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 28px;
+      background: #e6eef7;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: #20b26b;
+      transition: width 0.3s;
+    }
+
+    .log {
+      background: #101c2e;
+      color: #d6e8ff;
+      padding: 16px;
+      height: 310px;
+      overflow-y: auto;
+      font-family: Consolas, monospace;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="header">
+    <h1>槽式光热集热器智能清洁装置控制平台</h1>
+    <p>Parabolic Trough Collector Intelligent Cleaning Control System</p>
+  </div>
+
+  <div class="container">
+    <div class="top-cards">
+      <div class="card blue">
+        <div class="card-title">通信状态</div>
+        <div class="card-value" id="commStatus">本地演示</div>
+      </div>
+
+      <div class="card green">
+        <div class="card-title">清洁进度</div>
+        <div class="card-value" id="progressText">0%</div>
+      </div>
+
+      <div class="card yellow">
+        <div class="card-title">运行模式</div>
+        <div class="card-value" id="modeStatus">待机</div>
+      </div>
+
+      <div class="card purple">
+        <div class="card-title">安全状态</div>
+        <div class="card-value" id="safeStatus">正常</div>
+      </div>
+    </div>
+
+    <div class="main">
+      <div class="panel">
+        <div class="panel-title">智能决策与控制</div>
+
+        <div class="decision-grid">
+          <div class="decision-card bg-yellow">
+            <h3>镜面积灰程度</h3>
+            <div id="dustLevel">待检测</div>
+          </div>
+
+          <div class="decision-card bg-red">
+            <h3>反射率状态</h3>
+            <div id="reflectStatus">待判断</div>
+          </div>
+
+          <div class="decision-card bg-green">
+            <h3>推荐清洁模式</h3>
+            <div id="cleanMode">待生成</div>
+          </div>
+
+          <div class="decision-card bg-blue">
+            <h3>污水回收状态</h3>
+            <div id="recoveryStatus">待启动</div>
+          </div>
+        </div>
+
+        <div class="chain-box" id="chainText">
+          视觉检测 → 策略生成 → 路径预设 → 自动清洁
+        </div>
+
+        <div class="buttons">
+          <button class="btn-blue" onclick="visionDetect()">视觉检测</button>
+          <button class="btn-green" onclick="strategyGenerate()">策略生成</button>
+          <button class="btn-gray" onclick="pathPlan()">路径预设</button>
+          <button class="btn-green" onclick="autoClean()">一键清洁</button>
+        </div>
+
+        <button class="btn-red" onclick="emergencyStop()">全部停止</button>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">作业状态与运行日志</div>
+
+        <div class="status-grid">
+          <div class="status-item">
+            <span>轴向扫描</span>
+            <strong id="axialStatus">待机</strong>
+          </div>
+
+          <div class="status-item">
+            <span>曲面贴合</span>
+            <strong id="curveStatus">待机</strong>
+          </div>
+
+          <div class="status-item">
+            <span>雾化喷淋</span>
+            <strong id="sprayStatus">关闭</strong>
+          </div>
+
+          <div class="status-item">
+            <span>柔性刷洗</span>
+            <strong id="brushStatus">关闭</strong>
+          </div>
+
+          <div class="status-item">
+            <span>污水回收</span>
+            <strong id="recycleStatus">待机</strong>
+          </div>
+
+          <div class="status-item">
+            <span>姿态角度</span>
+            <strong id="angleStatus">90°</strong>
+          </div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="card-title">清洁进度</div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar" id="progressBar"></div>
+          </div>
+        </div>
+
+        <div class="log" id="logBox"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let progress = 0;
+
+    function timeNow() {
+      const now = new Date();
+      return now.toLocaleTimeString("zh-CN", { hour12: false });
+    }
+
+    function log(msg) {
+      const logBox = document.getElementById("logBox");
+      logBox.innerHTML += `[${timeNow()}] ${msg}<br>`;
+      logBox.scrollTop = logBox.scrollHeight;
+    }
+
+    function setText(id, text) {
+      document.getElementById(id).innerText = text;
+    }
+
+    function setProgress(value) {
+      progress = value;
+      setText("progressText", value + "%");
+      document.getElementById("progressBar").style.width = value + "%";
+    }
+
+    function visionDetect() {
+      setText("modeStatus", "视觉检测");
+      setText("safeStatus", "正常");
+      setText("dustLevel", "中度积灰");
+      setText("reflectStatus", "低于阈值");
+      setText("cleanMode", "建议清洁");
+      setText("recoveryStatus", "待启动");
+      setText("chainText", "镜面图像采集 → 积灰识别 → 反射率判断 → 清洁触发");
+
+      log("视觉检测：镜面存在中度积灰");
+      log("判断结果：反射率低于设定阈值，建议启动清洁");
+    }
+
+    function strategyGenerate() {
+      setText("modeStatus", "策略生成");
+      setText("safeStatus", "正常");
+      setText("cleanMode", "雾化湿洗");
+      setText("recoveryStatus", "同步开启");
+      setText("chainText", "雾化喷淋 → 柔性刷洗 → 刮水回收 → 反射率恢复");
+
+      log("策略生成：雾化喷淋 + 柔性刷洗 + 刮水回收");
+      log("污水回收模块：同步开启");
+    }
+
+    function pathPlan() {
+      setText("modeStatus", "路径预设");
+      setText("safeStatus", "正常");
+      setText("chainText", "起点定位 → 轴向扫描 → 曲面贴合补偿 → 终点复位");
+
+      log("路径预设：轴向扫描 + 曲面贴合补偿");
+      log("清洁头姿态：舵机角度 90°");
+    }
+
+    async function autoClean() {
+      setText("modeStatus", "自动清洁");
+      setText("safeStatus", "正常");
+      setProgress(0);
+
+      setText("chainText", "自动执行：贴合调节 → 喷淋刷洗 → 曲面移动 → 回收复位");
+
+      log("自动清洁流程开始");
+
+      const steps = [
+        ["curveStatus", "贴合中"],
+        ["sprayStatus", "开启"],
+        ["brushStatus", "开启"],
+        ["recycleStatus", "同步开启"],
+        ["axialStatus", "运行中"],
+        ["curveStatus", "完成"],
+        ["sprayStatus", "关闭"],
+        ["brushStatus", "关闭"],
+        ["recycleStatus", "完成"]
+      ];
+
+      for (let i = 0; i < steps.length; i++) {
+        setText(steps[i][0], steps[i][1]);
+        setProgress(Math.round(((i + 1) / steps.length) * 100));
+        await sleep(350);
+      }
+
+      setText("axialStatus", "完成");
+      setText("modeStatus", "完成");
+
+      log("自动清洁流程完成");
+      log("清洁结果：反射率恢复，污水回收完成");
+    }
+
+    function emergencyStop() {
+      setText("modeStatus", "急停");
+      setText("safeStatus", "已停机");
+
+      setText("axialStatus", "停止");
+      setText("curveStatus", "停止");
+      setText("sprayStatus", "关闭");
+      setText("brushStatus", "关闭");
+      setText("recycleStatus", "停止");
+
+      log("急停指令：全部执行机构停止");
+    }
+
+    function sleep(ms) {
+      return new Promise(resolve => setTimeout(resolve, ms));
+    }
+
+    log("网页版控制平台已启动");
+    log("等待智能清洁任务下发...");
+  </script>
+</body>
+</html>

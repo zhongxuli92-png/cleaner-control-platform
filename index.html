@@ -19,29 +19,28 @@
     }
 
     .header {
-      height: 92px;
       background: #173b63;
       color: white;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
+      text-align: center;
+      padding: 22px 14px 18px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
     }
 
     .header h1 {
       font-size: 30px;
+      line-height: 1.25;
       letter-spacing: 1px;
     }
 
     .header p {
-      margin-top: 6px;
+      margin-top: 8px;
       font-size: 14px;
       color: #cfe6ff;
     }
 
     .container {
       width: 96%;
+      max-width: 1280px;
       margin: 18px auto;
     }
 
@@ -53,27 +52,16 @@
     }
 
     .card {
-      background: white;
       border: 1px solid #d6e2ef;
       padding: 16px 20px;
       min-height: 92px;
+      background: white;
     }
 
-    .card.blue {
-      background: #eaf3ff;
-    }
-
-    .card.green {
-      background: #eaf8ef;
-    }
-
-    .card.yellow {
-      background: #fff7e6;
-    }
-
-    .card.purple {
-      background: #f0f4ff;
-    }
+    .blue { background: #eaf3ff; }
+    .green { background: #eaf8ef; }
+    .yellow { background: #fff7e6; }
+    .purple { background: #f0f4ff; }
 
     .card-title {
       font-size: 15px;
@@ -85,6 +73,8 @@
       font-size: 28px;
       font-weight: bold;
       color: #16365c;
+      word-break: keep-all;
+      white-space: nowrap;
     }
 
     .main {
@@ -129,23 +119,13 @@
       font-size: 34px;
       font-weight: bold;
       color: #16365c;
+      white-space: nowrap;
     }
 
-    .bg-yellow {
-      background: #fff7e6;
-    }
-
-    .bg-red {
-      background: #ffecec;
-    }
-
-    .bg-green {
-      background: #eaf8ef;
-    }
-
-    .bg-blue {
-      background: #eaf3ff;
-    }
+    .bg-yellow { background: #fff7e6; }
+    .bg-red { background: #ffecec; }
+    .bg-green { background: #eaf8ef; }
+    .bg-blue { background: #eaf3ff; }
 
     .chain-box {
       background: white;
@@ -155,6 +135,7 @@
       text-align: center;
       font-size: 22px;
       font-weight: bold;
+      line-height: 1.5;
     }
 
     .buttons {
@@ -172,6 +153,7 @@
       color: white;
       cursor: pointer;
       transition: 0.2s;
+      border-radius: 0;
     }
 
     button:hover {
@@ -179,14 +161,8 @@
       opacity: 0.9;
     }
 
-    .btn-blue {
-      background: #1e88e5;
-    }
-
-    .btn-green {
-      background: #20b26b;
-    }
-
+    .btn-blue { background: #1e88e5; }
+    .btn-green { background: #20b26b; }
     .btn-gray {
       background: #e6eef7;
       color: #16365c;
@@ -222,6 +198,7 @@
     .status-item strong {
       font-size: 25px;
       color: #16365c;
+      white-space: nowrap;
     }
 
     .progress-wrap {
@@ -254,6 +231,158 @@
       font-family: Consolas, monospace;
       font-size: 16px;
       line-height: 1.7;
+    }
+
+    /* ================= 手机端适配 ================= */
+    @media screen and (max-width: 768px) {
+      body {
+        background: #f4f8fb;
+      }
+
+      .header {
+        padding: 18px 12px 14px;
+      }
+
+      .header h1 {
+        font-size: 22px;
+        line-height: 1.35;
+      }
+
+      .header p {
+        font-size: 11px;
+      }
+
+      .container {
+        width: 94%;
+        margin: 12px auto;
+      }
+
+      .top-cards {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+
+      .card {
+        min-height: 86px;
+        padding: 13px 14px;
+      }
+
+      .card-title {
+        font-size: 14px;
+      }
+
+      .card-value {
+        font-size: 22px;
+        white-space: normal;
+        word-break: keep-all;
+      }
+
+      .main {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .panel {
+        padding: 12px;
+      }
+
+      .panel-title {
+        font-size: 20px;
+      }
+
+      .decision-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .decision-card {
+        min-height: 105px;
+        padding: 14px 12px;
+      }
+
+      .decision-card h3 {
+        font-size: 15px;
+        margin-bottom: 10px;
+      }
+
+      .decision-card div {
+        font-size: 24px;
+        white-space: normal;
+        line-height: 1.25;
+      }
+
+      .chain-box {
+        font-size: 16px;
+        padding: 14px 10px;
+        line-height: 1.6;
+      }
+
+      .buttons {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      button {
+        font-size: 16px;
+        padding: 14px 8px;
+      }
+
+      .status-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .status-item {
+        min-height: 82px;
+        padding: 12px 12px;
+      }
+
+      .status-item span {
+        font-size: 14px;
+      }
+
+      .status-item strong {
+        font-size: 22px;
+      }
+
+      .progress-bar-bg {
+        height: 24px;
+      }
+
+      .log {
+        height: 260px;
+        font-size: 13px;
+        line-height: 1.65;
+        padding: 12px;
+      }
+    }
+
+    /* ================= 小屏手机进一步优化 ================= */
+    @media screen and (max-width: 420px) {
+      .header h1 {
+        font-size: 20px;
+      }
+
+      .top-cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .card-value {
+        font-size: 21px;
+      }
+
+      .decision-card div {
+        font-size: 22px;
+      }
+
+      .status-item strong {
+        font-size: 21px;
+      }
+
+      .chain-box {
+        font-size: 15px;
+      }
     }
   </style>
 </head>
